@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sidebar navigation -->
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard">
+      <span class="brand-icon">✓</span> TaskFlow
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a class="active" href="#dashboard">▦ Dashboard</a>
+      <a href="#board">◉ Today's Tasks</a>
+      <a href="#upcoming">◷ Upcoming</a>
+      <a href="#projects">▤ Projects</a>
+      <a href="#settings">⚙ Settings</a>
+    </nav>
+
+    <!-- User profile summary -->
+    <div class="profile">
+      <div class="avatar">JD</div>
+      <div>
+        <strong>Jordan Davis</strong>
+        <small>Personal Workspace</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+
+    <!-- Top header -->
+    <header class="top-header">
+      <div class="search">
+        <label for="search" class="sr-only">Search tasks</label>
+        <input id="search" type="search" placeholder="Search tasks...">
+      </div>
+      <div class="header-actions">
+        <time class="date">Tuesday, December 22, 2026</time>
+        <a class="button" href="#add-task">+ Add New Task</a>
+      </div>
+    </header>
+
+    <!-- Dashboard introduction -->
+    <section class="intro">
+      <p class="eyebrow">WORKSPACE</p>
+      <h1>Task Dashboard</h1>
+      <p>Plan your work and keep track of your progress.</p>
+    </section>
+
+    <!-- Task overview cards -->
+    <section class="stats" aria-label="Task overview">
+      <article class="stat">
+        <span class="stat-icon blue">▤</span>
+        <div><p>Total Tasks</p><strong>6</strong></div>
+      </article>
+      <article class="stat">
+        <span class="stat-icon amber">◷</span>
+        <div><p>In Progress</p><strong>2</strong></div>
+      </article>
+      <article class="stat">
+        <span class="stat-icon green">✓</span>
+        <div><p>Completed</p><strong>2</strong></div>
+      </article>
+    </section>
+
+    <!-- Kanban task board -->
+    <section id="board" class="board-section">
+      <div class="section-heading">
+        <div>
+          <h2>Task Board</h2>
+          <p>Organize tasks by their current status.</p>
+        </div>
+      </div>
+
+      <div class="board">
+
+        <!-- To Do column -->
+        <section class="column">
+          <h3><span class="dot todo"></span> To Do <span class="count">2</span></h3>
+
+          <article class="task">
+            <span class="priority high">High</span>
+            <h4>Design landing page</h4>
+            <p>Create a responsive landing page for the new product.</p>
+            <footer>◷ Dec 24, 2026</footer>
+          </article>
+
+          <article class="task">
+            <span class="priority medium">Medium</span>
+            <h4>Prepare project brief</h4>
+            <p>Outline the project goals and key deliverables.</p>
+            <footer>◷ Dec 26, 2026</footer>
+          </article>
+        </section>
+
+        <!-- In Progress column -->
+        <section class="column">
+          <h3><span class="dot progress"></span> In Progress <span class="count">2</span></h3>
+
+          <article class="task">
+            <span class="priority high">High</span>
+            <h4>Build dashboard UI</h4>
+            <p>Implement the main dashboard components and layout.</p>
+            <footer>◷ Dec 23, 2026</footer>
+          </article>
+
+          <article class="task">
+            <span class="priority low">Low</span>
+            <h4>Review color palette</h4>
+            <p>Finalize the color and typography styles.</p>
+            <footer>◷ Dec 25, 2026</footer>
+          </article>
+        </section>
+
+        <!-- Done column -->
+        <section class="column">
+          <h3><span class="dot done"></span> Done <span class="count">2</span></h3>
+
+          <article class="task">
+            <span class="priority medium">Medium</span>
+            <h4>Research competitors</h4>
+            <p>Review similar products and document findings.</p>
+            <footer>✓ Dec 20, 2026</footer>
+          </article>
+
+          <article class="task">
+            <span class="priority low">Low</span>
+            <h4>Set up workspace</h4>
+            <p>Organize project folders and shared resources.</p>
+            <footer>✓ Dec 21, 2026</footer>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- CSS-only add-task modal -->
+  <section class="modal" id="add-task" aria-labelledby="modal-title">
+    <a class="backdrop" href="#dashboard" aria-label="Close dialog"></a>
+
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <h2 id="modal-title">Add New Task</h2>
+        <a href="#dashboard" class="close" aria-label="Close dialog">×</a>
+      </div>
+
+      <form>
+        <label for="title">Task title</label>
+        <input id="title" name="title" placeholder="Enter task title" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4"
+          placeholder="Describe the task"></textarea>
+
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          <option>High</option>
+          <option selected>Medium</option>
+          <option>Low</option>
+        </select>
+
+        <label for="due">Due date</label>
+        <input id="due" name="due" type="date" required>
+
+        <div class="form-actions">
+          <a class="button secondary" href="#dashboard">Cancel</a>
+          <button class="button" type="submit">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+</body>
+</html>
