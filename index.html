@@ -150,7 +150,7 @@
         <a href="#dashboard" class="close" aria-label="Close dialog">×</a>
       </div>
 
-      <form>
+      <form id="task-form">
         <label for="title">Task title</label>
         <input id="title" name="title" placeholder="Enter task title" required>
 
@@ -165,6 +165,13 @@
           <option>Low</option>
         </select>
 
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="todo">To Do</option>
+          <option value="progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+
         <label for="due">Due date</label>
         <input id="due" name="due" type="date" required>
 
@@ -176,6 +183,6 @@
     </div>
   </section>
 
-
+  <script src="script.js"></script>
 </body>
 </html>
